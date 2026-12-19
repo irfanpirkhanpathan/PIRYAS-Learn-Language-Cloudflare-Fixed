@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+data/
+.piryas-dev-keyring
+*.jks
+*.keystore
+DRAFT_firestore.rules

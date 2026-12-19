@@ -1,0 +1,33 @@
+name = "piryas-ecosystem-api"
+main = "cloudflare/worker.ts"
+compatibility_date = "2026-04-01"
+
+[vars]
+NODE_ENV = "production"
+GOOGLE_PLAY_PACKAGE_NAME = "com.piryas.learn"
+TOURNAMENT_LEGAL_CLEARANCE = "LOCKED"
+RAZORPAY_CURRENCY = "INR"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "piryas-ecosystem-db"
+database_id = "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "piryas-media-assets"
+
+# Set secrets before `wrangler deploy`:
+# wrangler secret put ADMIN_TOKEN_SECRET
+# wrangler secret put USER_JWT_SECRET
+# wrangler secret put PAYMENT_SIGNING_SECRET
+# wrangler secret put RAZORPAY_KEY_ID
+# wrangler secret put RAZORPAY_KEY_SECRET
+# wrangler secret put RAZORPAY_WEBHOOK_SECRET
+# wrangler secret put CLERK_SECRET_KEY
+# wrangler secret put GOOGLE_PLAY_RTDN_VERIFICATION_TOKEN
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
