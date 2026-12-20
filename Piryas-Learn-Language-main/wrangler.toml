@@ -11,7 +11,7 @@ RAZORPAY_CURRENCY = "INR"
 [[d1_databases]]
 binding = "DB"
 database_name = "piryas-ecosystem-db"
-database_id = "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID"
+database_id = "be68caee-912f-48e7-abe9-a5129bb0be8c"
 
 [[r2_buckets]]
 binding = "MEDIA_BUCKET"
